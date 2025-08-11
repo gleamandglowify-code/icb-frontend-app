@@ -135,9 +135,8 @@ const CreateCampaign = () => {
           role_ids: select ?? ''
         }
         const response = await api.post(`${endPointApi.postRoleWiseUsersList}`, body)
-
         // if (ids) {
-        setSelectedData(response.data.users)
+        // setSelectedData(response.data.users)
         // }
       } catch (error) {
         console.error('Error fetching role-wise users:', error)
@@ -164,6 +163,7 @@ const CreateCampaign = () => {
         }))
         setSelectedLabels(selected)
       }
+      console.log('res.data.users', res.data.users)
       setSelectedData(res.data.users)
 
       setNote(res.data.note)
@@ -192,7 +192,7 @@ const CreateCampaign = () => {
         return
       }
 
-      if (selectedChannel === '' || selectedChannel == undefined) {
+      if (selectedChannel  === '' || selectedChannel == undefined) {
         ShowErrorToast('The Communication Channels required.')
         return
       }
@@ -223,7 +223,8 @@ const CreateCampaign = () => {
         frequency_count: recurringCount || 0,
         campaign_date: date,
         campaign_time: time,
-        campaign_ampm: timeampm
+        campaign_ampm: timeampm,
+        role_ids: "1"
       }
       const response = await api.post(`${endPointApi.postLaunchCampaign}`, body)
       if (response.data.status === 200) {
