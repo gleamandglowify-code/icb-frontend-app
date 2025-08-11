@@ -111,6 +111,8 @@ const AnnouncementListPage = ({ tableData }: { tableData?: UsersType[] }) => {
   const [loading, setLoading] = useState(false)
   const [globalFilter, setGlobalFilter] = useState('')
 
+  console.log('imagemainPopUpOpen', imagemainPopUpOpen)
+
   const openPopUp = (id: number) => {
     const selectedData = data.find(item => item.id === id)
     if (selectedData) {
@@ -124,6 +126,8 @@ const AnnouncementListPage = ({ tableData }: { tableData?: UsersType[] }) => {
         header: 'Title',
         // cell: ({ row }) => <Typography>{row.original.title}</Typography>
         cell: ({ row }) => {
+
+          console.log('row', row.original)
           const htmlToText = (html: string): string => {
             const temp = document.createElement('div')
             temp.innerHTML = html

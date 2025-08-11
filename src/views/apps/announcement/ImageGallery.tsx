@@ -23,6 +23,10 @@ const ImageGallery = ({ open, setOpen, images }: ConfirmationDialogProps) => {
   const [scroll, setScroll] = useState<DialogProps['scroll']>('paper')
   const [openPdf, setOpenPdf] = useState(false)
   const [selectedPdfUrl, setSelectedPdfUrl] = useState('')
+
+  console.log('openPdf', openPdf)
+
+  console.log('scroll', scroll)
   // Refs
   const descriptionElementRef = useRef<HTMLElement>(null)
   const extension = selectedPdfUrl.split('.').pop()
