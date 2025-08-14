@@ -13,10 +13,11 @@ export const decrypt = (ciphertext: string): string => {
   return bytes.toString(CryptoJS.enc.Utf8)
 }
 
-export const saveToken = (token: string) => {
+export const saveToken = (token: string,expires_in:any) => {
   // const encrypted = encrypt(token)
 
   localStorage.setItem('auth_token', token)
+  localStorage.setItem('auth_token_expiry', (Date.now() + expires_in * 1000).toString());
 }
 
 export const getToken = (): string | null => {

@@ -141,7 +141,7 @@ const Login = ({ mode }: { mode: Mode }) => {
       .then(async (response) => {
         // if (response.data.status === 200 && response.data.message === 'Login Success') {
         
-          saveToken(response.data.access_token);
+          saveToken(response.data.access_token,response.data.expires_in);
           ToastsCustom(response.data.data.username, `${showMsg.login}`, '/images/avatars/1.png')
           // toast.success(`${showMsg.login}`);
           dispatch(setLoginInfo(response.data.data));
